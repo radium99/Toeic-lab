@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TOEIC LAB — 토익 스프린트</title>
+  <meta name="description" content="Part 5 문법과 토익 빈출 단어를 게임처럼 학습하는 토익 스프린트" />
+  <meta name="theme-color" content="#070910" />
+  <meta name="application-name" content="TOEIC LAB" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="TOEIC LAB" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c8ff4d'/%3E%3Cpath d='M18 5 9 18h6l-1 9 9-13h-6l1-9Z' fill='%230a0d14'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" data-action="go-home" aria-label="홈으로">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+        </span>
+        <span class="brand-text">TOEIC<em>LAB</em></span>
+      </button>
+      <div class="topbar-right" id="topbar-right"></div>
+    </div>
+  </header>
+
+  <main id="view" class="view" aria-live="polite"></main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>토익 빈출 단어 <span id="foot-word-count">846</span>선 · Part 5 문법 <span id="foot-p5-count">30</span>문항 · <span id="foot-ver">v3.2</span> · 학습 데이터는 이 브라우저에만 저장됩니다.</p>
+      <button class="link-btn" data-action="reset-all">학습 데이터 초기화</button>
+    </div>
+  </footer>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="data-words.js"></script>
+  <script src="data-words2.js"></script>
+  <script src="data-words3.js"></script>
+  <script src="data-words4.js"></script>
+  <script src="data-words5.js"></script>
+  <script src="data-part5.js"></script>
+  <!-- data-loader.js가 같은 폴더의 data-words6.js~99.js, data-part5-1.js~30.js를 자동으로 읽은 뒤
+       app-core.js → ui-home.js → ui-quiz.js 순서로 앱을 실행합니다. -->
+  <script src="data-loader.js"></script>
+</body>
+</html>

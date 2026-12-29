@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>pwa-probe</title></head>
+<body><pre id="out">pending</pre>
+<script>
+(async function () {
+  const out = document.getElementById('out');
+  const lines = [];
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  window.addEventListener('error', (e) => lines.push('WINDOW_ERR ' + e.message));
+  try {
+    if (!('serviceWorker' in navigator)) { lines.push('NO_SW_API'); out.textContent = lines.join('\n'); return; }
+    lines.push('SW_API isSecureContext=' + window.isSecureContext);
+    let reg;
+    try {
+      reg = await navigator.serviceWorker.register('./sw.js');
+      lines.push('REGISTER_OK scope=' + reg.scope + ' installing=' + (reg.installing ? reg.installing.state : '-') + ' waiting=' + (reg.waiting ? reg.waiting.state : '-') + ' active=' + (reg.active ? reg.active.state : '-'));
+    } catch (e) {
+      lines.push('REGISTER_ERR ' + (e && e.name) + ': ' + (e && e.message));
+      out.textContent = lines.join('\n');
+      return;
+    }
+    reg.addEventListener('updatefound', () => lines.push('EVENT updatefound'));
+    for (let i = 0; i < 15; i++) {
+      const w = reg.installing || reg.waiting;
+      lines.push('TICK ' + i + ' installing=' + (reg.installing ? reg.installing.state : '-') + ' waiting=' + (reg.waiting ? reg.waiting.state : '-') + ' active=' + (reg.active ? reg.active.state : '-'));
+      if (reg.active && reg.active.state === 'activated') break;
+      await sleep(300);
+    }
+    try {
+      const ready = await Promise.race([navigator.serviceWorker.ready, sleep(4000).then(() => null)]);
+      lines.push('READY=' + (ready ? 'yes' : 'timeout'));
+    } catch (e) { lines.push('READY_ERR ' + e.message); }
+    try {
+      const keys = await caches.keys();
+      lines.push('CACHE_KEYS=' + keys.join(','));
+      for (const k of keys) {
+        const c = await caches.open(k);
+        const reqs = await c.keys();
+        lines.push('CACHE ' + k + ' COUNT=' + reqs.length + ' FILES=' + reqs.map((r) => { try { return new URL(r.url).pathname; } catch (e) { return r.url; } }).sort().join(' '));
+      }
+    } catch (e) { lines.push('CACHE_ERR ' + e.message); }
+  } catch (e) { lines.push('ERR ' + (e && e.stack ? e.stack : e)); }
+  out.textContent = lines.join('\n');
+})();
+</script></body></html>

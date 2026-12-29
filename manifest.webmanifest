@@ -1,0 +1,44 @@
+{
+  "id": "./index.html",
+  "name": "TOEIC LAB — 토익 스프린트",
+  "short_name": "TOEIC LAB",
+  "description": "Part 5 문법과 토익 빈출 단어를 게임처럼 학습하는 토익 스프린트. 홈 화면에 설치하면 오프라인에서도 학습할 수 있어요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070910",
+  "theme_color": "#070910",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "단어 암기 시작",
+      "short_name": "단어 암기",
+      "description": "토익 빈출 단어 15문제 바로 시작",
+      "url": "./index.html?start=vocab",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Part 5 문법 시작",
+      "short_name": "Part 5",
+      "description": "Part 5 문법 10문제 바로 시작",
+      "url": "./index.html?start=part5",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "혼합 모드 시작",
+      "short_name": "혼합 모드",
+      "description": "단어 10 + Part 5 10문제 바로 시작",
+      "url": "./index.html?start=mixed",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
